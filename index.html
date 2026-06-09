@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+<script>
+        let cnt=1;
+        function markAsDone(todoID) {
+            const parent = document.getElementById(todoID);
+            parent.children[2].innerHTML="Done!";
+        }
+        function parentchildtitle(title,description,id){
+            const child=document.createElement("div");
+            const a=document.createElement("a");
+            a.innerHTML=title;
+            const b=document.createElement("div");
+            b.innerHTML=description;
+            const c=document.createElement("button");
+            c.innerHTML="Mark as Done";
+          c.setAttribute("onclick", `markAsDone(${id})`);
+            child.appendChild(a);
+            child.appendChild(b);
+            child.appendChild(c);
+            child.setAttribute("id",id);
+            return child;
+        }
+        function addTodo(){
+            const title=document.getElementById("title").value;
+            const description=document.getElementById("description").value;
+            const parent=document.getElementById("container");
+            parent.appendChild(parentchildtitle(title,description,cnt++));
+        }
+    </script>
+    </head>
+    <body>
+      <input id="title" type="text" placeholder="title"></input><br></br>
+      <input id="description" type="text" placeholder="description"></input><br></br>
+      <button onclick="addTodo()">Add</button><br></br>
+       <div id="container">
+
+       </div>
+    </body>
+</html>
